@@ -2,18 +2,21 @@
 export type Category = 'Jewellery' | 'Home Décor' | 'Bookmarks & Keychains'
 
 export interface Product {
-  id: string
+  id: string       // = slug (for cart compatibility: CartItem.productId = slug)
   slug: string
   name: string
-  category: Category
-  price: number        // INR, whole number
+  category: string
+  price: number
   description: string
-  images: string[]     // paths like '/products/foo.jpg'
-  inStock: boolean
+  images: string[] // [image_url] for DB products
+  inStock: boolean // derived: stock_quantity > 0
+  stock_quantity?: number
+  is_active?: boolean
+  dbId?: string    // internal UUID from Supabase products table
 }
 
 export interface CartItem {
-  productId: string
+  productId: string  // = product.slug
   quantity: number
 }
 
@@ -26,4 +29,18 @@ export interface AddressForm {
   city: string
   state: string
   pincode: string
+}
+
+export interface DbProduct {
+  id: string           // UUID
+  slug: string
+  name: string
+  description: string
+  price: number
+  stock_quantity: number
+  image_url: string
+  category: string
+  is_active: boolean
+  created_at: string
+  updated_at: string
 }
