@@ -10,7 +10,7 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-40 border-b border-[rgba(255,215,0,0.15)] bg-[rgba(20,8,30,0.7)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-serif text-xl tracking-widest uppercase text-gold-gradient">
+        <Link href="/" className="font-serif text-sm sm:text-xl tracking-wide sm:tracking-widest uppercase text-gold-gradient">
           Ojas Collection
         </Link>
         <nav className="flex gap-4 sm:gap-8">
