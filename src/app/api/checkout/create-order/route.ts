@@ -1,7 +1,6 @@
-// src/app/api/checkout/create-order/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import Razorpay from 'razorpay'
-import { products } from '@/lib/products'
+import { supabase } from '@/lib/supabase'
 import type { CartItem } from '@/types'
 
 export async function POST(req: NextRequest) {
@@ -13,15 +12,34 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Cart is empty' }, { status: 400 })
     }
 
-    // Server-side total computation — never trust client amount
+    // Fetch current prices from DB (never trust client-submitted amounts)
+    const slugs = items.map((i) => i.productId)
+    const { data: dbProducts, error: dbError } = await supabase
+      .from('products')
+      .select('slug, price, stock_quantity, is_active')
+      .in('slug', slugs)
+
+    if (dbError) {
+      return NextResponse.json({ error: 'Failed to fetch product data' }, { status: 500 })
+    }
+
+    // Validate each item is active and in stock
+    for (const item of items) {
+      const dbProduct = dbProducts?.find((p) => p.slug === item.productId)
+      if (!dbProduct) return NextResponse.json({ error: `Product not found: ${item.productId}` }, { status: 400 })
+      if (!dbProduct.is_active) return NextResponse.json({ error: `Product unavailable: ${item.productId}` }, { status: 400 })
+      if (dbProduct.stock_quantity < item.quantity) {
+        return NextResponse.json({ error: `Insufficient stock for: ${item.productId}` }, { status: 400 })
+      }
+    }
+
     const amount = items.reduce((sum, item) => {
-      const product = products.find((p) => p.id === item.productId)
-      if (!product) return sum
-      return sum + product.price * item.quantity
+      const p = dbProducts?.find((p) => p.slug === item.productId)
+      return sum + (p ? p.price * item.quantity : 0)
     }, 0)
 
     if (amount <= 0) {
-      return NextResponse.json({ error: 'Invalid cart items' }, { status: 400 })
+      return NextResponse.json({ error: 'Invalid cart total' }, { status: 400 })
     }
 
     const razorpay = new Razorpay({
@@ -30,7 +48,7 @@ export async function POST(req: NextRequest) {
     })
 
     const order = await razorpay.orders.create({
-      amount: amount * 100, // paise
+      amount: amount * 100,
       currency: 'INR',
       receipt: `ojas_${Date.now()}`,
     })

@@ -74,9 +74,14 @@ const mockAddress: AddressForm = {
   pincode: '400001',
 }
 
+const mockDbProducts = [
+  { slug: 'tiger-keychain', name: 'Tiger Enamel Keychain', price: 299 },
+  { slug: 'ganesh-pendant', name: 'Ganesh Pendant', price: 499 },
+]
+
 describe('buildOrderRow', () => {
   it('maps address fields onto customer_* columns', () => {
-    const row = buildOrderRow('order_1', 'pay_1', mockAddress, [])
+    const row = buildOrderRow('order_1', 'pay_1', mockAddress, [], [])
     expect(row.customer_name).toBe('Test User')
     expect(row.customer_email).toBe('test@example.com')
     expect(row.customer_phone).toBe('9876543210')
@@ -90,13 +95,13 @@ describe('buildOrderRow', () => {
       { productId: 'tiger-keychain', quantity: 2 },
       { productId: 'ganesh-pendant', quantity: 1 },
     ]
-    const row = buildOrderRow('order_1', 'pay_1', mockAddress, items)
+    const row = buildOrderRow('order_1', 'pay_1', mockAddress, items, mockDbProducts)
     expect(row.total_inr).toBe(299 * 2 + 499 * 1) // 1097
   })
 
   it('enriches items with name and price from catalogue', () => {
     const items: CartItem[] = [{ productId: 'tiger-keychain', quantity: 3 }]
-    const row = buildOrderRow('order_1', 'pay_1', mockAddress, items)
+    const row = buildOrderRow('order_1', 'pay_1', mockAddress, items, mockDbProducts)
     expect(row.items).toHaveLength(1)
     expect(row.items[0]).toEqual({
       productId: 'tiger-keychain',
@@ -111,13 +116,13 @@ describe('buildOrderRow', () => {
       { productId: 'nonexistent-id', quantity: 1 },
       { productId: 'tiger-keychain', quantity: 1 },
     ]
-    const row = buildOrderRow('order_1', 'pay_1', mockAddress, items)
+    const row = buildOrderRow('order_1', 'pay_1', mockAddress, items, mockDbProducts)
     expect(row.items).toHaveLength(1)
     expect(row.items[0].productId).toBe('tiger-keychain')
   })
 
   it('stores the Razorpay IDs', () => {
-    const row = buildOrderRow('order_abc', 'pay_xyz', mockAddress, [])
+    const row = buildOrderRow('order_abc', 'pay_xyz', mockAddress, [], [])
     expect(row.razorpay_order_id).toBe('order_abc')
     expect(row.razorpay_payment_id).toBe('pay_xyz')
   })
