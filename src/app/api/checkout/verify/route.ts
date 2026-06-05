@@ -58,7 +58,9 @@ export async function POST(req: NextRequest) {
     }
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, address, items } = body
 
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !address || !items) {
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature ||
+        typeof address !== 'object' || address === null ||
+        !Array.isArray(items)) {
       return NextResponse.json({ success: false, error: 'Missing fields' }, { status: 400 })
     }
 
@@ -73,9 +75,13 @@ export async function POST(req: NextRequest) {
     }
 
     const row = buildOrderRow(razorpay_order_id, razorpay_payment_id, address, items)
-    const { error } = await supabase.from('orders').insert(row)
-    if (error) {
-      console.error('supabase insert error', error)
+    if (items.length > 0 && row.total_inr === 0) {
+      console.error('order insert skipped: all item productIds unknown', { razorpay_order_id })
+    } else {
+      const { error } = await supabase.from('orders').insert(row)
+      if (error) {
+        console.error('supabase insert error', error)
+      }
     }
 
     return NextResponse.json({ success: true })
