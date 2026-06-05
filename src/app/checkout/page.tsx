@@ -99,7 +99,7 @@ export default function CheckoutPage() {
           const verifyRes = await fetch('/api/checkout/verify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(response),
+            body: JSON.stringify({ ...response, address: form, items }),
           })
           const verifyData = await verifyRes.json()
           if (verifyData.success) {
