@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cart-store'
-import { products } from '@/lib/products'
+import { useProducts } from '@/contexts/products-context'
 import type { AddressForm } from '@/types'
 
 type Step = 'address' | 'payment' | 'confirmation'
@@ -27,6 +27,7 @@ function validate(form: AddressForm): Partial<Record<keyof AddressForm, string>>
 }
 
 export default function CheckoutPage() {
+  const products = useProducts()
   const router = useRouter()
   const { items, total, clear } = useCartStore()
   const cartTotal = total(products)

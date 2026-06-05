@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ProductCard from '@/components/ProductCard'
-import { products } from '@/lib/products'
+import { fetchActiveProducts } from '@/lib/db-products'
 import type { Category } from '@/types'
 
 const categories: { label: Category; description: string }[] = [
@@ -10,9 +10,9 @@ const categories: { label: Category; description: string }[] = [
   { label: 'Bookmarks & Keychains', description: 'Decorative tassels & accessories' },
 ]
 
-const heroProduct = products.find((p) => p.id === 'radha-krishna-lamp')!
-
-export default function HomePage() {
+export default async function HomePage() {
+  const products = await fetchActiveProducts()
+  const heroProduct = products.find((p) => p.id === 'radha-krishna-lamp') ?? products[0]
   return (
     <>
       {/* ── Split Hero ─────────────────────────────────────────────── */}

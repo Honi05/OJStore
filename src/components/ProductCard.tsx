@@ -43,12 +43,18 @@ export default function ProductCard({ product }: Props) {
           <span className="font-serif text-lg text-[#ffd700]">
             ₹{product.price.toLocaleString('en-IN')}
           </span>
-          <button
-            onClick={handleAdd}
-            className="rounded bg-gold-gradient px-3 py-1.5 text-xs font-semibold tracking-widest uppercase text-[#1a0a00] transition hover:opacity-90"
-          >
-            Add
-          </button>
+          {product.inStock ? (
+            <button
+              onClick={handleAdd}
+              className="rounded bg-gold-gradient px-3 py-1.5 text-xs font-semibold tracking-widest uppercase text-[#1a0a00] transition hover:opacity-90"
+            >
+              Add
+            </button>
+          ) : (
+            <span className="rounded bg-[rgba(255,215,0,0.08)] px-3 py-1.5 text-xs text-[rgba(255,255,255,0.4)]">
+              Out of Stock
+            </span>
+          )}
         </div>
       </div>
     </div>

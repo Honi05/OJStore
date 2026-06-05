@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { getBySlug, products } from '@/lib/products'
+import { fetchProductBySlug, fetchActiveProducts } from '@/lib/db-products'
 import ProductCard from '@/components/ProductCard'
 import AddToCartButton from './_AddToCartButton'
 
@@ -10,22 +10,24 @@ interface Props {
 }
 
 export async function generateStaticParams() {
+  const products = await fetchActiveProducts()
   return products.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
-  const product = getBySlug(slug)
+  const product = await fetchProductBySlug(slug)
   if (!product) return {}
   return { title: `${product.name} — Ojas Collection`, description: product.description }
 }
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params
-  const product = getBySlug(slug)
+  const product = await fetchProductBySlug(slug)
   if (!product) notFound()
 
-  const related = products
+  const allProducts = await fetchActiveProducts()
+  const related = allProducts
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4)
 

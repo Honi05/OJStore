@@ -2,15 +2,18 @@
 import { useState, useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
 import ProductCard from '@/components/ProductCard'
-import { products } from '@/lib/products'
-import type { Category } from '@/types'
+import type { Category, Product } from '@/types'
 
 const ALL = 'All' as const
 type Filter = typeof ALL | Category
 
 const CATEGORIES: Filter[] = ['All', 'Jewellery', 'Home Décor', 'Bookmarks & Keychains']
 
-export default function ShopContent() {
+interface Props {
+  initialProducts: Product[]
+}
+
+export default function ShopContent({ initialProducts }: Props) {
   const searchParams = useSearchParams()
   const initialCategory = (searchParams.get('category') as Category | null) ?? ALL
   const [active, setActive] = useState<Filter>(
@@ -19,7 +22,7 @@ export default function ShopContent() {
   const [query, setQuery] = useState('')
 
   const filtered = useMemo(() => {
-    let list = active === ALL ? products : products.filter((p) => p.category === active)
+    let list = active === ALL ? initialProducts : initialProducts.filter((p) => p.category === active)
     if (query.trim()) {
       const q = query.toLowerCase()
       list = list.filter(
@@ -27,7 +30,7 @@ export default function ShopContent() {
       )
     }
     return list
-  }, [active, query])
+  }, [active, query, initialProducts])
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">

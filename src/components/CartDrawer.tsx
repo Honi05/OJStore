@@ -3,9 +3,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { X, Minus, Plus, Trash2 } from 'lucide-react'
 import { useCartStore } from '@/lib/cart-store'
-import { products } from '@/lib/products'
+import { useProducts } from '@/contexts/products-context'
 
 export default function CartDrawer() {
+  const products = useProducts()
   const { items, isOpen, closeCart, remove, updateQty, total } = useCartStore()
   const cartTotal = total(products)
 

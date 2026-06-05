@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Inter } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import CartDrawer from '@/components/CartDrawer'
+import { fetchActiveProducts } from '@/lib/db-products'
+import { ProductsProvider } from '@/contexts/products-context'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -20,13 +22,16 @@ export const metadata: Metadata = {
   description: 'Premium devotional jewellery, home décor, and ornamental art inspired by Indian spiritual traditions.',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const products = await fetchActiveProducts()
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body>
-        <Navbar />
-        <CartDrawer />
-        <main className="pt-16">{children}</main>
+        <ProductsProvider products={products}>
+          <Navbar />
+          <CartDrawer />
+          <main className="pt-16">{children}</main>
+        </ProductsProvider>
       </body>
     </html>
   )
