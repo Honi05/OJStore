@@ -63,7 +63,11 @@ export async function POST(req: NextRequest) {
       .update(payload)
       .digest('hex')
 
-    if (expected !== razorpay_signature) {
+    const expectedBuf = Buffer.from(expected, 'hex')
+    const actualBuf = Buffer.from(razorpay_signature, 'hex')
+    const signatureValid = expectedBuf.length === actualBuf.length &&
+      crypto.timingSafeEqual(expectedBuf, actualBuf)
+    if (!signatureValid) {
       return NextResponse.json({ success: false, error: 'Invalid signature' }, { status: 400 })
     }
 

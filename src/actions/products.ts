@@ -1,13 +1,20 @@
 'use server'
 import { supabase } from '@/lib/supabase'
+import { createServerSupabase } from '@/lib/supabase-server'
 import { revalidatePath } from 'next/cache'
 
-function assertAdmin() {
-  if (!process.env.ADMIN_EMAIL) throw new Error('ADMIN_EMAIL not configured')
+async function requireAdmin(): Promise<{ error: string } | null> {
+  const serverSupabase = await createServerSupabase()
+  const { data: { session } } = await serverSupabase.auth.getSession()
+  if (!session || session.user.email !== process.env.ADMIN_EMAIL) {
+    return { error: 'Unauthorized' }
+  }
+  return null
 }
 
 export async function createProductAction(formData: FormData) {
-  assertAdmin()
+  const authError = await requireAdmin()
+  if (authError) return authError
 
   const name = formData.get('name') as string
   const slug = (formData.get('slug') as string).trim().toLowerCase().replace(/\s+/g, '-')
@@ -35,7 +42,8 @@ export async function createProductAction(formData: FormData) {
 }
 
 export async function updateProductAction(id: string, formData: FormData) {
-  assertAdmin()
+  const authError = await requireAdmin()
+  if (authError) return authError
 
   const name = formData.get('name') as string
   const slug = (formData.get('slug') as string).trim().toLowerCase().replace(/\s+/g, '-')
@@ -64,7 +72,8 @@ export async function updateProductAction(id: string, formData: FormData) {
 }
 
 export async function softDeleteProductAction(id: string) {
-  assertAdmin()
+  const authError = await requireAdmin()
+  if (authError) return authError
 
   const { error } = await supabase
     .from('products')
@@ -80,7 +89,8 @@ export async function softDeleteProductAction(id: string) {
 }
 
 export async function uploadProductImageAction(formData: FormData): Promise<{ url?: string; error?: string }> {
-  assertAdmin()
+  const authError = await requireAdmin()
+  if (authError) return authError
 
   const file = formData.get('file') as File
   if (!file || file.size === 0) return { error: 'No file provided.' }

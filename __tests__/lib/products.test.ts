@@ -20,7 +20,7 @@ describe('products catalogue', () => {
 describe('getBySlug', () => {
   it('returns product for valid slug', () => {
     const p = getBySlug('hare-krishna-cuff')
-    expect(p?.name).toBe('Hare Krishna Gold Cuff Bangle')
+    expect(p?.name).toBe('Hare Krishna Gold Plated Cuff Bangle')
   })
 
   it('returns undefined for unknown slug', () => {
