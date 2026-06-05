@@ -13,11 +13,11 @@ export default function Navbar() {
         <Link href="/" className="font-serif text-xl tracking-widest uppercase text-gold-gradient">
           Ojas Collection
         </Link>
-        <nav className="hidden gap-8 sm:flex">
-          <Link href="/" className="text-sm tracking-widest uppercase text-[rgba(255,248,231,0.7)] transition hover:text-[#ffd700]">
+        <nav className="flex gap-4 sm:gap-8">
+          <Link href="/" className="text-xs sm:text-sm tracking-widest uppercase text-[rgba(255,248,231,0.7)] transition hover:text-[#ffd700]">
             Home
           </Link>
-          <Link href="/shop" className="text-sm tracking-widest uppercase text-[rgba(255,248,231,0.7)] transition hover:text-[#ffd700]">
+          <Link href="/shop" className="text-xs sm:text-sm tracking-widest uppercase text-[rgba(255,248,231,0.7)] transition hover:text-[#ffd700]">
             Shop
           </Link>
         </nav>

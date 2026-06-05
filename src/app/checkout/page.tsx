@@ -130,7 +130,7 @@ export default function CheckoutPage() {
         {steps.map((s, i) => (
           <div key={s} className="flex items-center">
             <div
-              className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold ${
+              className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full text-xs font-semibold ${
                 step === s
                   ? 'bg-gold-gradient text-[#1a0a00]'
                   : steps.indexOf(step) > i
@@ -140,10 +140,10 @@ export default function CheckoutPage() {
             >
               {i + 1}
             </div>
-            <span className={`ml-2 text-xs ${step === s ? 'text-[#ffd700]' : 'text-[rgba(255,255,255,0.4)]'}`}>
+            <span className={`ml-1.5 hidden sm:inline text-xs ${step === s ? 'text-[#ffd700]' : 'text-[rgba(255,255,255,0.4)]'}`}>
               {stepLabels[i]}
             </span>
-            {i < steps.length - 1 && <div className="mx-4 h-px w-12 bg-[rgba(255,215,0,0.2)]" />}
+            {i < steps.length - 1 && <div className="mx-2 sm:mx-4 h-px w-8 sm:w-12 bg-[rgba(255,215,0,0.2)]" />}
           </div>
         ))}
       </div>
@@ -210,13 +210,25 @@ export default function CheckoutPage() {
             <span className="text-sm text-[rgba(255,255,255,0.7)]">Total</span>
             <span className="font-semibold text-[#fff8e7]">₹{cartTotal.toLocaleString('en-IN')}</span>
           </div>
+          {/* Accepted payment methods */}
+          <div className="rounded-lg border border-[rgba(255,215,0,0.12)] bg-[rgba(255,255,255,0.03)] px-4 py-3">
+            <p className="mb-2 text-xs tracking-wider uppercase text-[rgba(255,215,0,0.5)]">Accepted payments</p>
+            <div className="flex flex-wrap gap-2">
+              {['UPI', 'Google Pay', 'PhonePe', 'Paytm', 'Debit / Credit Card', 'Net Banking'].map((m) => (
+                <span key={m} className="rounded border border-[rgba(255,215,0,0.2)] px-2.5 py-1 text-xs text-[rgba(255,215,0,0.65)]">
+                  {m}
+                </span>
+              ))}
+            </div>
+          </div>
+          <p className="text-xs text-[rgba(255,215,0,0.5)]">✦ Delivery in 2–3 business days after payment confirmation</p>
           {paymentError && <p className="text-sm text-red-400">{paymentError}</p>}
           <button
             onClick={handlePayment}
             disabled={loading}
             className="rounded bg-gold-gradient py-3.5 text-sm font-semibold tracking-widest uppercase text-[#1a0a00] transition hover:opacity-90 disabled:opacity-60"
           >
-            {loading ? 'Processing…' : `Pay ₹${cartTotal.toLocaleString('en-IN')} with Razorpay`}
+            {loading ? 'Processing…' : `Pay ₹${cartTotal.toLocaleString('en-IN')} via UPI / Card`}
           </button>
           <button
             onClick={() => setStep('address')}

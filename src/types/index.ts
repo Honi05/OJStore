@@ -1,5 +1,5 @@
 // src/types/index.ts
-export type Category = 'Jewellery' | 'Home Décor' | 'Ornaments & Art'
+export type Category = 'Jewellery' | 'Home Décor' | 'Bookmarks & Keychains'
 
 export interface Product {
   id: string

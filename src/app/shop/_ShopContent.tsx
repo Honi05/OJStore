@@ -8,7 +8,7 @@ import type { Category } from '@/types'
 const ALL = 'All' as const
 type Filter = typeof ALL | Category
 
-const CATEGORIES: Filter[] = ['All', 'Jewellery', 'Home Décor', 'Ornaments & Art']
+const CATEGORIES: Filter[] = ['All', 'Jewellery', 'Home Décor', 'Bookmarks & Keychains']
 
 export default function ShopContent() {
   const searchParams = useSearchParams()

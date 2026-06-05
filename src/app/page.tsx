@@ -6,8 +6,8 @@ import type { Category } from '@/types'
 
 const categories: { label: Category; description: string }[] = [
   { label: 'Jewellery', description: 'Cuffs, rings & necklace sets' },
-  { label: 'Home Décor', description: 'Lamps, frames & tealight holders' },
-  { label: 'Ornaments & Art', description: 'Pendants, keychains & peepal art' },
+  { label: 'Home Décor', description: 'Lamps, frames & peepal sculptures' },
+  { label: 'Bookmarks & Keychains', description: 'Decorative tassels & accessories' },
 ]
 
 const heroProduct = products.find((p) => p.id === 'radha-krishna-lamp')!
@@ -57,6 +57,21 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── Trust Strip ────────────────────────────────────────────── */}
+      <section className="border-y border-[rgba(255,215,0,0.1)] bg-[rgba(255,215,0,0.03)] py-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-6 px-4 sm:gap-12 sm:px-6">
+          <span className="flex items-center gap-2 text-xs text-[rgba(255,248,231,0.6)]">
+            <span className="text-[#ffd700]">✦</span> Delivery in 2–3 business days
+          </span>
+          <span className="flex items-center gap-2 text-xs text-[rgba(255,248,231,0.6)]">
+            <span className="text-[#ffd700]">✦</span> UPI · Cards · Net Banking
+          </span>
+          <span className="flex items-center gap-2 text-xs text-[rgba(255,248,231,0.6)]">
+            <span className="text-[#ffd700]">✦</span> Handcrafted in India
+          </span>
+        </div>
+      </section>
+
       {/* ── Category Tiles ─────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <p className="mb-8 text-center text-xs tracking-[0.3em] uppercase text-[rgba(255,215,0,0.6)]">
@@ -77,12 +92,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── Masonry Product Grid ────────────────────────────────────── */}
+      {/* ── Product Grid ───────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <p className="mb-8 text-center text-xs tracking-[0.3em] uppercase text-[rgba(255,215,0,0.6)]">
           All Products
         </p>
-        <div className="columns-2 gap-4 sm:columns-3 lg:columns-4 [&>*]:mb-4 [&>*]:break-inside-avoid">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

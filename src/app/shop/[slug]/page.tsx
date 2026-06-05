@@ -100,6 +100,9 @@ export default async function ProductPage({ params }: Props) {
               </button>
             )}
           </div>
+          <p className="text-xs text-[rgba(255,215,0,0.55)]">
+            ✦ Delivery in 2–3 business days &nbsp;·&nbsp; UPI · Cards · Net Banking
+          </p>
           <Link
             href="/shop"
             className="text-center text-xs tracking-widest uppercase text-[rgba(255,215,0,0.5)] hover:text-[#ffd700]"
