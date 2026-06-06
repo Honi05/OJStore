@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { useCartStore } from '@/lib/cart-store'
 import { useProducts } from '@/contexts/products-context'
+import { calcShipping, SHIPPING_THRESHOLD } from '@/lib/shipping'
 import type { AddressForm } from '@/types'
 
 type Step = 'address' | 'payment' | 'confirmation'
@@ -30,7 +31,9 @@ export default function CheckoutPage() {
   const products = useProducts()
   const router = useRouter()
   const { items, total, clear } = useCartStore()
-  const cartTotal = total(products)
+  const subtotal = total(products)
+  const shipping = calcShipping(subtotal)
+  const orderTotal = subtotal + shipping
   const [step, setStep] = useState<Step>('address')
   const [form, setForm] = useState<AddressForm>(EMPTY_FORM)
   const [errors, setErrors] = useState<Partial<Record<keyof AddressForm, string>>>({})
@@ -207,9 +210,23 @@ export default function CheckoutPage() {
               )
             })}
           </ul>
-          <div className="border-t border-[rgba(255,215,0,0.15)] pt-4 flex justify-between">
-            <span className="text-sm text-[rgba(255,255,255,0.7)]">Total</span>
-            <span className="font-semibold text-[#fff8e7]">₹{cartTotal.toLocaleString('en-IN')}</span>
+          <div className="border-t border-[rgba(255,215,0,0.15)] pt-4 flex flex-col gap-2 text-sm">
+            <div className="flex justify-between">
+              <span className="text-[rgba(255,255,255,0.7)]">Subtotal</span>
+              <span className="text-[#fff8e7]">₹{subtotal.toLocaleString('en-IN')}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[rgba(255,255,255,0.7)]">Shipping</span>
+              {shipping === 0
+                ? <span className="text-green-400">Free</span>
+                : <span className="text-[#fff8e7]">₹{shipping}</span>
+              }
+            </div>
+            <div className="flex justify-between border-t border-[rgba(255,215,0,0.1)] pt-2">
+              <span className="font-semibold text-[#fff8e7]">Total</span>
+              <span className="font-semibold text-[#ffd700]">₹{orderTotal.toLocaleString('en-IN')}</span>
+            </div>
+            <p className="text-xs text-[rgba(255,255,255,0.35)]">Prices include GST</p>
           </div>
           {/* Accepted payment methods */}
           <div className="rounded-lg border border-[rgba(255,215,0,0.12)] bg-[rgba(255,255,255,0.03)] px-4 py-3">
@@ -229,7 +246,7 @@ export default function CheckoutPage() {
             disabled={loading}
             className="rounded bg-gold-gradient py-3.5 text-sm font-semibold tracking-widest uppercase text-[#1a0a00] transition hover:opacity-90 disabled:opacity-60"
           >
-            {loading ? 'Processing…' : `Pay ₹${cartTotal.toLocaleString('en-IN')} via UPI / Card`}
+            {loading ? 'Processing…' : `Pay ₹${orderTotal.toLocaleString('en-IN')} via UPI / Card`}
           </button>
           <button
             onClick={() => setStep('address')}

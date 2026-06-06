@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Razorpay from 'razorpay'
 import { supabase } from '@/lib/supabase'
+import { calcShipping } from '@/lib/shipping'
 import type { CartItem } from '@/types'
 
 export async function POST(req: NextRequest) {
@@ -33,14 +34,16 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const amount = items.reduce((sum, item) => {
+    const subtotal = items.reduce((sum, item) => {
       const p = dbProducts?.find((p) => p.slug === item.productId)
       return sum + (p ? p.price * item.quantity : 0)
     }, 0)
 
-    if (amount <= 0) {
+    if (subtotal <= 0) {
       return NextResponse.json({ error: 'Invalid cart total' }, { status: 400 })
     }
+
+    const amount = subtotal + calcShipping(subtotal)
 
     const razorpay = new Razorpay({
       key_id: process.env.RAZORPAY_KEY_ID!,

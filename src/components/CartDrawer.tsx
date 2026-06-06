@@ -4,11 +4,14 @@ import Link from 'next/link'
 import { X, Minus, Plus, Trash2 } from 'lucide-react'
 import { useCartStore } from '@/lib/cart-store'
 import { useProducts } from '@/contexts/products-context'
+import { calcShipping, SHIPPING_THRESHOLD } from '@/lib/shipping'
 
 export default function CartDrawer() {
   const products = useProducts()
   const { items, isOpen, closeCart, remove, updateQty, total } = useCartStore()
-  const cartTotal = total(products)
+  const subtotal = total(products)
+  const shipping = calcShipping(subtotal)
+  const orderTotal = subtotal + shipping
 
   return (
     <>
@@ -92,10 +95,27 @@ export default function CartDrawer() {
         {/* Footer */}
         {items.length > 0 && (
           <div className="border-t border-[rgba(255,215,0,0.15)] px-5 py-5">
-            <div className="mb-4 flex justify-between text-sm">
-              <span className="text-[rgba(255,255,255,0.7)]">Subtotal</span>
-              <span className="font-semibold text-[#fff8e7]">₹{cartTotal.toLocaleString('en-IN')}</span>
+            <div className="flex flex-col gap-2 mb-4 text-sm">
+              <div className="flex justify-between">
+                <span className="text-[rgba(255,255,255,0.7)]">Subtotal</span>
+                <span className="text-[#fff8e7]">₹{subtotal.toLocaleString('en-IN')}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[rgba(255,255,255,0.7)]">Shipping</span>
+                {shipping === 0
+                  ? <span className="text-green-400">Free</span>
+                  : <span className="text-[#fff8e7]">₹{shipping}</span>
+                }
+              </div>
+              <div className="flex justify-between border-t border-[rgba(255,215,0,0.1)] pt-2">
+                <span className="font-semibold text-[#fff8e7]">Total</span>
+                <span className="font-semibold text-[#ffd700]">₹{orderTotal.toLocaleString('en-IN')}</span>
+              </div>
             </div>
+            <p className="mb-3 text-center text-xs text-[rgba(255,255,255,0.35)]">
+              Prices include GST
+              {shipping > 0 && ` · Free shipping on orders ₹${SHIPPING_THRESHOLD.toLocaleString('en-IN')}+`}
+            </p>
             <Link
               href="/checkout"
               onClick={closeCart}
