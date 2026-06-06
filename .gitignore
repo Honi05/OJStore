@@ -44,3 +44,6 @@ next-env.d.ts
 # Claude Code tooling state
 .claude/
 .superpowers/
+
+# Local Netlify folder
+.netlify

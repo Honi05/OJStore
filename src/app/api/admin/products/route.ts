@@ -5,7 +5,8 @@ import { supabase } from '@/lib/supabase'
 export async function GET() {
   const sb = await createServerSupabase()
   const { data: { session } } = await sb.auth.getSession()
-  if (!session || session.user.email !== process.env.ADMIN_EMAIL) {
+  const allowedEmails = (process.env.ADMIN_EMAILS ?? process.env.ADMIN_EMAIL ?? '').split(',').map(e => e.trim())
+  if (!session || !allowedEmails.includes(session.user.email ?? '')) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
