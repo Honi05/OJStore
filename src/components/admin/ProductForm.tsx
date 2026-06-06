@@ -29,7 +29,7 @@ export default function ProductForm({ product }: Props) {
         ? await updateProductAction(product.id, formData)
         : await createProductAction(formData)
 
-      if (result?.error) {
+      if (result && 'error' in result) {
         setError(result.error)
       } else {
         router.push('/admin/products')

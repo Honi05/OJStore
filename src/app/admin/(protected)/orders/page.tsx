@@ -23,13 +23,6 @@ async function loadOrders(): Promise<Order[]> {
   return res.json()
 }
 
-function statusColor(s: OrderStatus) {
-  if (s === 'Pending') return 'bg-yellow-900/40 text-yellow-300'
-  if (s === 'Delivered') return 'bg-green-900/40 text-green-300'
-  if (s === 'Cancelled') return 'bg-red-900/40 text-red-300'
-  return 'bg-[rgba(255,255,255,0.08)] text-[rgba(255,255,255,0.6)]'
-}
-
 export default function AdminOrdersPage() {
   const [orders, setOrders] = useState<Order[]>([])
   const [expanded, setExpanded] = useState<string | null>(null)

@@ -1,4 +1,4 @@
-# Supabase Order Persistence — Design Spec
+go ahead# Supabase Order Persistence — Design Spec
 **Date:** 2026-06-05  
 **Status:** Approved
 
