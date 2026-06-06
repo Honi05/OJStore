@@ -20,6 +20,12 @@ export default function Navbar() {
           <Link href="/shop" className="text-xs sm:text-sm tracking-widest uppercase text-[rgba(255,248,231,0.7)] transition hover:text-[#ffd700]">
             Shop
           </Link>
+          <Link href="/about" className="text-xs sm:text-sm tracking-widest uppercase text-[rgba(255,248,231,0.7)] transition hover:text-[#ffd700]">
+            About
+          </Link>
+          <Link href="/contact" className="text-xs sm:text-sm tracking-widest uppercase text-[rgba(255,248,231,0.7)] transition hover:text-[#ffd700]">
+            Contact
+          </Link>
         </nav>
         <button
           onClick={openCart}
