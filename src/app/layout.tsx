@@ -1,8 +1,11 @@
+// src/app/layout.tsx
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, Inter } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import CartDrawer from '@/components/CartDrawer'
+import Footer from '@/components/Footer'
+import WhatsAppButton from '@/components/WhatsAppButton'
 import { fetchActiveProducts } from '@/lib/db-products'
 import { ProductsProvider } from '@/contexts/products-context'
 
@@ -31,6 +34,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Navbar />
           <CartDrawer />
           <main className="pt-16">{children}</main>
+          <Footer />
+          <WhatsAppButton />
         </ProductsProvider>
       </body>
     </html>

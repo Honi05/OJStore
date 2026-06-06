@@ -45,16 +45,18 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="product-frame relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl">
-          <Image
-            src={heroProduct.images[0]}
-            alt={heroProduct.name}
-            fill
-            priority
-            className="object-contain p-8"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-        </div>
+        {heroProduct && (
+          <div className="product-frame relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl">
+            <Image
+              src={heroProduct.images[0]}
+              alt={heroProduct.name}
+              fill
+              priority
+              className="object-contain p-8"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
+        )}
       </section>
 
       {/* ── Trust Strip ────────────────────────────────────────────── */}
@@ -104,14 +106,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Footer ─────────────────────────────────────────────────── */}
-      <footer className="border-t border-[rgba(255,215,0,0.1)] py-10 text-center">
-        <p className="font-serif text-xl text-gold-gradient">Ojas Collection</p>
-        <p className="mt-2 text-sm text-[rgba(255,248,231,0.45)]">Sacred Crafts of India</p>
-        <p className="mt-4 text-xs text-[rgba(255,248,231,0.3)]">
-          © 2026 Ojas Collection. All rights reserved.
-        </p>
-      </footer>
     </>
   )
 }
