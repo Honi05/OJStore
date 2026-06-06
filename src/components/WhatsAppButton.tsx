@@ -1,14 +1,8 @@
 'use client'
 import { usePathname } from 'next/navigation'
 
-interface WhatsAppButtonProps {
-  /** Override pathname for testing purposes */
-  _pathname?: string
-}
-
-export default function WhatsAppButton({ _pathname }: WhatsAppButtonProps = {}) {
-  const routerPathname = usePathname()
-  const pathname = _pathname ?? routerPathname
+export default function WhatsAppButton() {
+  const pathname = usePathname()
   if (pathname === '/checkout') return null
 
   return (
