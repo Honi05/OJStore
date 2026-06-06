@@ -6,7 +6,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const supabase = await createServerSupabase()
   const { data: { session } } = await supabase.auth.getSession()
 
-  if (!session || session.user.email !== process.env.ADMIN_EMAIL) {
+  const allowedEmails = (process.env.ADMIN_EMAILS ?? process.env.ADMIN_EMAIL ?? '').split(',').map(e => e.trim())
+  if (!session || !allowedEmails.includes(session.user.email ?? '')) {
     redirect('/admin/login')
   }
 

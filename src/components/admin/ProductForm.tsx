@@ -77,9 +77,9 @@ export default function ProductForm({ product }: Props) {
         <div>
           <label className={labelClass}>Category</label>
           <select name="category" required defaultValue={product?.category ?? ''} className={inputClass}>
-            <option value="" disabled>Select…</option>
+            <option value="" disabled className="bg-[#1a0a00] text-[#fff8e7]">Select…</option>
             {CATEGORIES.map((c) => (
-              <option key={c} value={c}>{c}</option>
+              <option key={c} value={c} className="bg-[#1a0a00] text-[#fff8e7]">{c}</option>
             ))}
           </select>
         </div>
@@ -88,8 +88,8 @@ export default function ProductForm({ product }: Props) {
       <div>
         <label className={labelClass}>Active (visible on storefront)</label>
         <select name="is_active" defaultValue={String(product?.is_active ?? true)} className={inputClass}>
-          <option value="true">Yes — Active</option>
-          <option value="false">No — Hidden</option>
+          <option value="true" className="bg-[#1a0a00] text-[#fff8e7]">Yes — Active</option>
+          <option value="false" className="bg-[#1a0a00] text-[#fff8e7]">No — Hidden</option>
         </select>
       </div>
 
