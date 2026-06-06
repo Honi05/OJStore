@@ -2,8 +2,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTransition, useState, useEffect } from 'react'
-import { Plus, Pencil, EyeOff } from 'lucide-react'
-import { softDeleteProductAction } from '@/actions/products'
+import { Plus, Pencil, Eye, EyeOff } from 'lucide-react'
+import { setProductVisibilityAction } from '@/actions/products'
 import type { DbProduct } from '@/types'
 
 async function loadProducts(): Promise<DbProduct[]> {
@@ -26,17 +26,24 @@ export default function AdminProductsPage() {
     const matchesQuery = p.name.toLowerCase().includes(query.toLowerCase())
     const matchesFilter =
       filter === 'all' ? true :
-      filter === 'active' ? p.is_active && p.stock_quantity > 0 :
-      !p.is_active || p.stock_quantity === 0
+      filter === 'active' ? p.is_active :
+      !p.is_active
     return matchesQuery && matchesFilter
   })
 
-  async function handleDeactivate(id: string) {
-    if (!confirm('Hide this product from the storefront?')) return
-    startTransition(async () => {
-      await softDeleteProductAction(id)
-      setProducts((prev) => prev.map((p) => p.id === id ? { ...p, is_active: false } : p))
-    })
+  function handleEye(p: DbProduct) {
+    if (p.is_visible) {
+      if (!confirm('Sure hide?')) return
+      startTransition(async () => {
+        await setProductVisibilityAction(p.id, false)
+        setProducts((prev) => prev.map((x) => x.id === p.id ? { ...x, is_visible: false } : x))
+      })
+    } else {
+      startTransition(async () => {
+        await setProductVisibilityAction(p.id, true)
+        setProducts((prev) => prev.map((x) => x.id === p.id ? { ...x, is_visible: true } : x))
+      })
+    }
   }
 
   return (
@@ -111,11 +118,11 @@ export default function AdminProductsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <span className={`rounded-full px-2.5 py-0.5 text-xs ${
-                    p.is_active && p.stock_quantity > 0
+                    p.is_active
                       ? 'bg-green-900/40 text-green-300'
                       : 'bg-red-900/40 text-red-300'
                   }`}>
-                    {p.is_active && p.stock_quantity > 0 ? 'Active' : p.is_active ? 'Out of Stock' : 'Inactive'}
+                    {p.is_active ? 'In Stock' : 'Out of Stock'}
                   </span>
                 </td>
                 <td className="px-4 py-3">
@@ -126,15 +133,21 @@ export default function AdminProductsPage() {
                     >
                       <Pencil className="h-4 w-4" />
                     </Link>
-                    {p.is_active && (
-                      <button
-                        onClick={() => handleDeactivate(p.id)}
-                        disabled={isPending}
-                        className="rounded p-1.5 text-[rgba(255,255,255,0.3)] hover:bg-[rgba(255,0,0,0.1)] hover:text-red-400 disabled:opacity-50"
-                      >
-                        <EyeOff className="h-4 w-4" />
-                      </button>
-                    )}
+                    <button
+                      onClick={() => handleEye(p)}
+                      disabled={isPending}
+                      title={p.is_visible ? 'Visible — click to hide' : 'Hidden — click to show'}
+                      className={`rounded p-1.5 transition disabled:opacity-50 ${
+                        p.is_visible
+                          ? 'text-[rgba(255,255,255,0.4)] hover:bg-[rgba(255,215,0,0.08)] hover:text-[#ffd700]'
+                          : 'text-red-400 hover:bg-[rgba(255,0,0,0.1)]'
+                      }`}
+                    >
+                      {p.is_visible
+                        ? <Eye className="h-4 w-4" />
+                        : <EyeOff className="h-4 w-4" />
+                      }
+                    </button>
                   </div>
                 </td>
               </tr>

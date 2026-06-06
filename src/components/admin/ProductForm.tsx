@@ -86,10 +86,10 @@ export default function ProductForm({ product }: Props) {
       </div>
 
       <div>
-        <label className={labelClass}>Active (visible on storefront)</label>
+        <label className={labelClass}>Stock Status</label>
         <select name="is_active" defaultValue={String(product?.is_active ?? true)} className={inputClass}>
-          <option value="true" className="bg-[#1a0a00] text-[#fff8e7]">Yes — Active</option>
-          <option value="false" className="bg-[#1a0a00] text-[#fff8e7]">No — Hidden</option>
+          <option value="true" className="bg-[#1a0a00] text-[#fff8e7]">In Stock</option>
+          <option value="false" className="bg-[#1a0a00] text-[#fff8e7]">Out of Stock</option>
         </select>
       </div>
 

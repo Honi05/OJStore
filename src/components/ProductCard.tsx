@@ -51,9 +51,14 @@ export default function ProductCard({ product }: Props) {
               Add
             </button>
           ) : (
-            <span className="rounded bg-[rgba(255,215,0,0.08)] px-3 py-1.5 text-xs text-[rgba(255,255,255,0.4)]">
-              Out of Stock
-            </span>
+            <a
+              href="https://wa.me/919352302829"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded bg-[#25D366]/10 px-3 py-1.5 text-xs text-[#25D366] transition hover:bg-[#25D366]/20"
+            >
+              Contact
+            </a>
           )}
         </div>
       </div>

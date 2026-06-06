@@ -94,12 +94,14 @@ export default async function ProductPage({ params }: Props) {
             {product.inStock ? (
               <AddToCartButton productId={product.id} />
             ) : (
-              <button
-                disabled
-                className="w-full cursor-not-allowed rounded bg-[rgba(255,215,0,0.15)] py-3.5 text-sm text-[rgba(255,255,255,0.4)]"
+              <a
+                href="https://wa.me/919352302829"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded bg-[#25D366]/10 py-3.5 text-sm text-[#25D366] transition hover:bg-[#25D366]/20"
               >
-                Out of Stock
-              </button>
+                Not in stock — contact on WhatsApp for orders
+              </a>
             )}
           </div>
           <p className="text-xs text-[rgba(255,215,0,0.55)]">

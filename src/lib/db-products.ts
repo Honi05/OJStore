@@ -11,7 +11,7 @@ function toStorefrontProduct(p: DbProduct): Product {
     price: p.price,
     description: p.description,
     images: [p.image_url],
-    inStock: p.stock_quantity > 0,
+    inStock: p.is_active,
     stock_quantity: p.stock_quantity,
     is_active: p.is_active,
     dbId: p.id,
@@ -22,7 +22,7 @@ export async function fetchActiveProducts(): Promise<Product[]> {
   const { data, error } = await supabase
     .from('products')
     .select('*')
-    .eq('is_active', true)
+    .eq('is_visible', true)
     .order('created_at', { ascending: true })
 
   if (error) {
@@ -37,7 +37,7 @@ export async function fetchProductBySlug(slug: string): Promise<Product | null> 
     .from('products')
     .select('*')
     .eq('slug', slug)
-    .eq('is_active', true)
+    .eq('is_visible', true)
     .single()
 
   if (error || !data) return null

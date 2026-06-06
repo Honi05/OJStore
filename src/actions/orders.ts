@@ -9,7 +9,8 @@ type OrderStatus = typeof VALID_STATUSES[number]
 export async function updateOrderStatusAction(orderId: string, status: OrderStatus) {
   const serverSupabase = await createServerSupabase()
   const { data: { session } } = await serverSupabase.auth.getSession()
-  if (!session || session.user.email !== process.env.ADMIN_EMAIL) {
+  const allowedEmails = (process.env.ADMIN_EMAILS ?? process.env.ADMIN_EMAIL ?? '').split(',').map(e => e.trim())
+  if (!session || !allowedEmails.includes(session.user.email ?? '')) {
     return { error: 'Unauthorized' }
   }
 

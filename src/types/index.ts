@@ -40,7 +40,8 @@ export interface DbProduct {
   stock_quantity: number
   image_url: string
   category: string
-  is_active: boolean
+  is_active: boolean   // true = in stock, false = out of stock
+  is_visible: boolean  // true = shown on homepage (eye toggle)
   created_at: string
   updated_at: string
 }

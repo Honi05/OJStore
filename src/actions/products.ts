@@ -6,7 +6,8 @@ import { revalidatePath } from 'next/cache'
 async function requireAdmin(): Promise<{ error: string } | null> {
   const serverSupabase = await createServerSupabase()
   const { data: { session } } = await serverSupabase.auth.getSession()
-  if (!session || session.user.email !== process.env.ADMIN_EMAIL) {
+  const allowedEmails = (process.env.ADMIN_EMAILS ?? process.env.ADMIN_EMAIL ?? '').split(',').map(e => e.trim())
+  if (!session || !allowedEmails.includes(session.user.email ?? '')) {
     return { error: 'Unauthorized' }
   }
   return null
@@ -71,13 +72,13 @@ export async function updateProductAction(id: string, formData: FormData) {
   return { success: true }
 }
 
-export async function softDeleteProductAction(id: string) {
+export async function setProductVisibilityAction(id: string, visible: boolean) {
   const authError = await requireAdmin()
   if (authError) return authError
 
   const { error } = await supabase
     .from('products')
-    .update({ is_active: false })
+    .update({ is_visible: visible })
     .eq('id', id)
 
   if (error) return { error: error.message }
